@@ -29,6 +29,14 @@
   });
 </script>
 
+<svelte:head>
+  <title>Dream Book — Turn your stories into illustrated books</title>
+  <meta
+    name="description"
+    content="Tell a story and turn it into a beautifully illustrated, narrated book."
+  />
+</svelte:head>
+
 <MagicalBackground />
 
 {#if auth.ready}

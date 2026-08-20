@@ -125,13 +125,13 @@
 
   async function createBook() {
     if (!canCreate) {
-      error = 'Tell a bit more of the story first.';
+      error = 'Add a little more to your story before creating the book.';
       return;
     }
 
     error = null;
     phase = 'composing';
-    statusLine = 'Weaving your story into pages…';
+    statusLine = 'Shaping your story into pages…';
 
     let composed: ComposedStory;
     try {
@@ -152,7 +152,7 @@
     phase = 'generating';
     mediaDone = 0;
     mediaTotal = composed.pages.length * 2 + 1; // audio + illustration per page, + cover
-    statusLine = 'Painting illustrations & recording narration…';
+    statusLine = 'Painting illustrations and recording narration…';
 
     let failures = 0;
     const tick = () => (mediaDone += 1);
@@ -213,7 +213,7 @@
 
     if (failures > 0) {
       toasts.error(
-        `${failures} of ${mediaTotal} assets didn't generate — you can retry them in the editor.`
+        `${failures} of ${mediaTotal} illustrations or narrations couldn’t be created. You can retry them in the editor.`
       );
     }
     await goto(resolve('/read/[id]', { id: composed.story_id }));
@@ -230,8 +230,8 @@
       : starting
         ? 'Starting…'
         : isRecording
-          ? 'Tap to stop'
-          : 'Tap to speak'
+          ? 'Tap to stop recording'
+          : 'Tap to start recording'
   );
 </script>
 
@@ -239,19 +239,19 @@
   {#if !busy}
     <header class="toolbar">
       <a class="mz-btn-ghost" href={resolve('/')}>← Back</a>
-      <h1 class="title">Tell a Story</h1>
+      <h1 class="title">Tell your story</h1>
       <span class="spacer"></span>
     </header>
 
     <div class="input">
       <p class="lede">
-        Speak your story out loud — beginning to end — then I'll turn it into an illustrated,
-        narrated book.
+        Tell it aloud or type it below. When you’re ready, Dream Book will turn it into an
+        illustrated, narrated book.
       </p>
 
       {#if !canRecord()}
         <div class="banner">
-          Voice capture isn't available in this browser — but you can still type your story below.
+          Recording isn’t available in this browser, but you can still type your story below.
         </div>
       {/if}
 
@@ -279,7 +279,7 @@
           class="transcript"
           bind:value={transcript}
           rows="7"
-          placeholder="Your story will appear here as you speak — or just type it."
+          placeholder="Start telling your story…"
         ></textarea>
       </GlassCard>
 
@@ -288,7 +288,7 @@
       {/if}
 
       <button class="mz-btn create" disabled={!canCreate} onclick={createBook}>
-        ✦ Create the book
+        ✦ Create my book
       </button>
     </div>
   {:else}
@@ -313,10 +313,8 @@
       <p class="status">{statusLine}</p>
       {#if phase === 'generating'}
         <p class="count">{mediaDone} / {mediaTotal}</p>
-        <button class="mz-btn-outline open-now" onclick={openBookNow}>
-          Open the book now →
-        </button>
-        <p class="hint">Illustrations and narration keep generating in the background.</p>
+        <button class="mz-btn-outline open-now" onclick={openBookNow}> Read my book now → </button>
+        <p class="hint">We’ll keep working on the illustrations and narration in the background.</p>
       {/if}
     </div>
   {/if}

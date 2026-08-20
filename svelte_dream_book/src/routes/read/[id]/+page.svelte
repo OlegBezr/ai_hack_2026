@@ -56,7 +56,7 @@
         story.page.sort((a, b) => a.position - b.position);
         style = parseStyle(story.style);
       } else {
-        error = 'Story not found (or not yours to read).';
+        error = 'We couldn’t find this story in your library.';
       }
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
@@ -95,7 +95,7 @@
   {:else if error}
     <div class="state">
       <p class="error">{error}</p>
-      <button class="mz-btn" onclick={() => goto(resolve('/'))}>Back</button>
+      <button class="mz-btn" onclick={() => goto(resolve('/'))}>Back to my library</button>
     </div>
   {:else if story && style}
     <div class="stage">
@@ -115,7 +115,7 @@
       <button onclick={() => controls?.prev()} aria-label="Previous page">‹</button>
       <button onclick={() => controls?.next()} aria-label="Next page">›</button>
     </div>
-    <p class="hint">Drag a page corner — or tap the arrows.</p>
+    <p class="hint">Drag a page corner or use the arrows to keep reading.</p>
   {/if}
 </main>
 

@@ -38,7 +38,7 @@
       await updateName(name.trim());
       toasts.show('Profile saved');
     } catch (e: unknown) {
-      toasts.error('Failed to save: ' + (e instanceof Error ? e.message : String(e)));
+      toasts.error('Couldn’t save your profile: ' + (e instanceof Error ? e.message : String(e)));
     } finally {
       saving = false;
     }
@@ -87,7 +87,7 @@
               <div class="account-label">Email</div>
               <div class="account-value">{email}</div>
             </div>
-            <div class="lock" title="Can't be changed">🔒</div>
+            <div class="lock" title="Your sign-in email can’t be changed">🔒</div>
           </div>
         </GlassCard>
       </section>
@@ -102,13 +102,13 @@
             autocapitalize="words"
             bind:value={name}
           />
-          <p class="helper">How your name appears in the app.</p>
+          <p class="helper">This is how your name will appear in Dream Book.</p>
           <button class="mz-btn" type="submit" disabled={saving}>
             {#if saving}
               <span class="mz-spinner"></span>
               Saving…
             {:else}
-              Save
+              Save name
             {/if}
           </button>
         </form>
