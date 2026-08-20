@@ -76,9 +76,9 @@
     try {
       const url = await generateIllustration(page.id, prompt);
       if (url) illustrationUrl = url;
-      toasts.show('Illustration generated');
+      toasts.show('Illustration created');
     } catch (e) {
-      toasts.error('Illustration failed: ' + msg(e));
+      toasts.error('Couldn’t create the illustration: ' + msg(e));
     } finally {
       generatingIllustration = false;
     }
@@ -90,9 +90,9 @@
       const trimmed = text.trim();
       const url = await generateAudio(page.id, trimmed || undefined);
       if (url) audioUrl = url;
-      toasts.show('Audio generated');
+      toasts.show('Narration created');
     } catch (e) {
-      toasts.error('Audio failed: ' + msg(e));
+      toasts.error('Couldn’t create the narration: ' + msg(e));
     } finally {
       generatingAudio = false;
     }
@@ -131,11 +131,11 @@
       disabled={generatingIllustration}
     >
       {#if generatingIllustration}<span class="mz-spinner small"></span>{/if}
-      Generate illustration
+      Create illustration
     </button>
     <button class="mz-btn-outline" onclick={makeAudio} disabled={generatingAudio}>
       {#if generatingAudio}<span class="mz-spinner small"></span>{/if}
-      Generate audio
+      Create narration
     </button>
   </div>
 
@@ -186,20 +186,20 @@
       class="glass modal"
       role="dialog"
       aria-modal="true"
-      aria-label="Illustration prompt"
+      aria-label="Describe the illustration"
       tabindex="-1"
       onclick={(e) => e.stopPropagation()}
     >
-      <h2 class="modal-title">Illustration prompt</h2>
+      <h2 class="modal-title">Describe the illustration</h2>
       <textarea
         class="mz-input area"
         rows="4"
-        placeholder="Describe the illustration…"
+        placeholder="What should readers see on this page?"
         bind:value={promptText}
       ></textarea>
       <div class="modal-actions">
         <button class="mz-btn-ghost" onclick={() => (showPrompt = false)}>Cancel</button>
-        <button class="mz-btn" onclick={confirmIllustration}>Generate</button>
+        <button class="mz-btn" onclick={confirmIllustration}>Create illustration</button>
       </div>
     </div>
   </div>

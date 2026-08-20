@@ -68,11 +68,11 @@
 
     <form class="glass card" onsubmit={handleSubmit}>
       {#if codeSent}
-        <h1 class="heading">Check your owl post</h1>
-        <p class="subtext">Enter the 6-digit code we emailed you.</p>
+        <h1 class="heading">Check your inbox</h1>
+        <p class="subtext">Enter the 6-digit code sent to {email}.</p>
       {:else}
-        <h1 class="heading">Enter the gate</h1>
-        <p class="subtext">Sign in with a one-time email code.</p>
+        <h1 class="heading">Welcome to Dream Book</h1>
+        <p class="subtext">Enter your email and we’ll send you a one-time sign-in code.</p>
       {/if}
 
       <input
@@ -106,9 +106,9 @@
         {#if loading}
           <span class="mz-spinner"></span>
         {:else if codeSent}
-          Verify
+          Continue to my library
         {:else}
-          Send code
+          Email me a code
         {/if}
       </button>
 

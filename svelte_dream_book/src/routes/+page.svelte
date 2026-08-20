@@ -107,10 +107,12 @@
 
 <div class="page">
   <header class="toolbar">
-    <h1 class="title">My Stories</h1>
+    <h1 class="title">My storybook library</h1>
     <div class="actions">
       <a class="avatar" href={resolve('/profile')} aria-label="Profile">{avatarInitial}</a>
-      <button class="mz-btn-outline" onclick={() => load()} disabled={loading}>Refresh</button>
+      <button class="mz-btn-outline" onclick={() => load()} disabled={loading}
+        >Refresh library</button
+      >
       <button class="mz-btn-ghost" onclick={signOut}>Sign out</button>
     </div>
   </header>
@@ -130,9 +132,13 @@
   {:else if stories.length === 0}
     <div class="state empty">
       <div class="empty-glyph">✦</div>
-      <h2 class="empty-title">Your library awaits</h2>
-      <p class="state-text">Speak a story aloud and watch it become an illustrated book.</p>
-      <button class="mz-btn" onclick={() => goto(resolve('/create'))}>🎙 Tell a story</button>
+      <h2 class="empty-title">Your first story starts here</h2>
+      <p class="state-text">
+        Tell it aloud or type it, and Dream Book will add the illustrations and narration.
+      </p>
+      <button class="mz-btn" onclick={() => goto(resolve('/create'))}
+        >🎙 Create my first book</button
+      >
     </div>
   {:else}
     <ul class="grid">
@@ -184,10 +190,10 @@
   {/if}
 
   <div class="fab-stack">
-    <button class="fab tell" onclick={() => goto(resolve('/create'))} aria-label="Tell a story">
-      🎙 Tell a story
+    <button class="fab tell" onclick={() => goto(resolve('/create'))} aria-label="Create a book">
+      🎙 Create a book
     </button>
-    <button class="fab" onclick={openNew} aria-label="New story">✦ New story</button>
+    <button class="fab" onclick={openNew} aria-label="Start a blank story">✦ Start blank</button>
   </div>
 </div>
 
@@ -204,11 +210,11 @@
       class="glass modal"
       role="dialog"
       aria-modal="true"
-      aria-label="New story"
+      aria-label="Start a blank story"
       tabindex="-1"
       onclick={(e) => e.stopPropagation()}
     >
-      <h2 class="modal-title">New story</h2>
+      <h2 class="modal-title">Start a blank story</h2>
       <input
         class="mz-input"
         bind:value={newTitle}
@@ -222,7 +228,7 @@
           >Cancel</button
         >
         <button class="mz-btn" onclick={() => confirmNew()} disabled={creating}>
-          {creating ? 'Creating…' : 'Create'}
+          {creating ? 'Creating…' : 'Open editor'}
         </button>
       </div>
     </div>
@@ -247,13 +253,15 @@
       onclick={(e) => e.stopPropagation()}
     >
       <h2 class="modal-title">Delete story?</h2>
-      <p class="modal-body">“{pendingDelete.title}” and its pages will be removed.</p>
+      <p class="modal-body">
+        “{pendingDelete.title}” and all of its pages will be permanently deleted.
+      </p>
       <div class="modal-actions">
         <button class="mz-btn-ghost" onclick={() => (pendingDelete = null)} disabled={deleting}>
           Cancel
         </button>
         <button class="mz-btn danger" onclick={() => confirmDelete()} disabled={deleting}>
-          {deleting ? 'Deleting…' : 'Delete'}
+          {deleting ? 'Deleting…' : 'Delete story'}
         </button>
       </div>
     </div>

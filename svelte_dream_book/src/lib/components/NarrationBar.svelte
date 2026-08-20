@@ -24,7 +24,7 @@
       ? narration.playing
         ? 'Pause'
         : 'Play'
-      : 'No narration on this page'}
+      : 'This page doesn’t have narration yet'}
     aria-label={narration.playing ? 'Pause narration' : 'Play narration'}
   >
     {#if narration.loading}
@@ -38,7 +38,7 @@
 
   <div class="scrub">
     {#if !narration.hasAudio}
-      <span class="no-audio">No narration on this page</span>
+      <span class="no-audio">This page doesn’t have narration yet</span>
     {:else}
       <input
         class="range"
@@ -71,9 +71,9 @@
     class="icon-btn auto"
     class:on={narration.autoplay}
     onclick={() => narration.setAutoplay(!narration.autoplay)}
-    title={narration.autoplay ? 'Auto-narrate on' : 'Auto-narrate off'}
+    title={narration.autoplay ? 'Automatic narration is on' : 'Automatic narration is off'}
     aria-pressed={narration.autoplay}
-    aria-label="Toggle auto-narrate"
+    aria-label="Toggle automatic narration"
   >
     <span class="auto-label">{narration.autoplay ? 'Auto ✓' : 'Auto'}</span>
   </button>

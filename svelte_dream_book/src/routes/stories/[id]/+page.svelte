@@ -118,9 +118,9 @@
     try {
       await generateCoverTexture(id, prompt);
       await load();
-      toasts.show('Cover texture generated');
+      toasts.show('Cover art created');
     } catch (e) {
-      toasts.error('Cover generation failed: ' + msg(e));
+      toasts.error('Couldn’t create cover art: ' + msg(e));
     } finally {
       generatingCover = false;
     }
@@ -226,7 +226,7 @@
 <div class="page">
   <header class="topbar">
     <button class="back" onclick={() => goto(resolve('/'))}>‹ Library</button>
-    <h1 class="bar-title">Edit story</h1>
+    <h1 class="bar-title">Edit your book</h1>
     {#if id}
       <a class="read" href={resolve('/read/[id]', { id })}>Read ▸</a>
     {:else}
@@ -280,7 +280,7 @@
       {/if}
       <button class="mz-btn-outline" onclick={openCoverPrompt} disabled={generatingCover}>
         {#if generatingCover}<span class="mz-spinner small"></span>{/if}
-        Generate cover texture
+        Create cover art
       </button>
     </section>
 
@@ -292,7 +292,7 @@
         onclick={() => (stylePanelOpen = !stylePanelOpen)}
       >
         <div class="panel-head-text">
-          <span class="panel-title">Page text style</span>
+          <span class="panel-title">Book design</span>
           <span class="panel-sub">Applies to all pages</span>
         </div>
         {#if savingStyle}<span class="mz-spinner small"></span>{/if}
@@ -336,7 +336,7 @@
 
           <!-- Text align -->
           <div class="field">
-            <span class="field-label">Text align</span>
+            <span class="field-label">Text alignment</span>
             <div class="segmented">
               {#each ALIGN_OPTIONS as opt (opt.value)}
                 <button
@@ -385,7 +385,7 @@
     <section class="block">
       <p class="mz-section-label">Pages</p>
       {#if pages.length === 0}
-        <p class="state-text">No pages yet. Add one below.</p>
+        <p class="state-text">This story doesn’t have any pages yet. Add the first one below.</p>
       {:else}
         <div class="pages">
           {#each pages as p, i (p.id)}
@@ -430,15 +430,15 @@
       class="glass modal"
       role="dialog"
       aria-modal="true"
-      aria-label="Cover texture prompt"
+      aria-label="Describe the cover art"
       tabindex="-1"
       onclick={(e) => e.stopPropagation()}
     >
-      <h2 class="modal-title">Cover texture prompt</h2>
+      <h2 class="modal-title">Describe the cover art</h2>
       <textarea
         class="mz-input area"
         rows="4"
-        placeholder="Describe the cover texture…"
+        placeholder="For example: A moonlit forest with a tiny golden door…"
         bind:value={coverPrompt}
       ></textarea>
       <div class="modal-actions">
@@ -467,7 +467,7 @@
       onclick={(e) => e.stopPropagation()}
     >
       <h2 class="modal-title">Delete page?</h2>
-      <p class="modal-body">Page {pendingDeletePage.index + 1} will be removed.</p>
+      <p class="modal-body">Page {pendingDeletePage.index + 1} will be permanently deleted.</p>
       <div class="modal-actions">
         <button
           class="mz-btn-ghost"
@@ -477,7 +477,7 @@
           Cancel
         </button>
         <button class="mz-btn danger" onclick={confirmDeletePage} disabled={deletingPage}>
-          {deletingPage ? 'Deleting…' : 'Delete'}
+          {deletingPage ? 'Deleting…' : 'Delete page'}
         </button>
       </div>
     </div>
